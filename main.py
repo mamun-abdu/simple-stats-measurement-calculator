@@ -10,7 +10,12 @@ def calculate_measurements():
     
     # Sorting for Median
     sorted_data = sorted(data)
-    median = sorted_data[count // 2]
+    middle = count // 2
+    if count % 2 == 0:
+        # Even count: the median is the average of the two middle values
+        median = (sorted_data[middle - 1] + sorted_data[middle]) / 2
+    else:
+        median = sorted_data[middle]
 
     print(f"Dataset: {data}")
     print(f"Total Sum: {total_sum}")
